@@ -1,0 +1,49 @@
+package numberguesser;
+import java.util.Scanner;
+import java.util.Random;
+//Ashmeet Singh
+public class NumberGUesser {
+	public static final int RNGE = 100;
+	public static void main(String[] args) {
+		
+		Scanner keyboard = new Scanner (System.in);
+		Random random = new Random();
+		
+		int numberToGuess = random.nextInt(RNGE)+1;
+		//Variable to hold user guess
+		int guess = -1;
+		//Counter for how many times the user can guess
+		int attempts = 0;
+		
+		//Welcome message
+		System.out.println("Welcione to thbe Number Guessing Game");
+		System.out.println("I have chosen a number between 1 and 100.");
+		System.out.println("Can you guess what the number is?");
+		
+	while (guess != numberToGuess)
+	{	
+		System.out.println("Enter your guess: ");
+		
+		//Read the user input
+		guess = keyboard.nextInt();
+		attempts ++;
+		
+		//if statement to check guess is too low, too high, or correct
+		if (guess<numberToGuess)
+		{
+			System.out.println("Too low! Try again");
+		}
+		else if (guess > numberToGuess)
+		{
+			System.out.println("Too high! Try again");
+		}
+		else
+		{
+			System.out.println("Great! You guessed the number!");
+			System.out.println("It took you " + attempts + " attempts");
+		}
+		keyboard.close();
+	}
+	}
+}
+	
